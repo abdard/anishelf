@@ -1,7 +1,7 @@
 export type AnimeWatchStatus = "watching" | "completed" | "plan";
 
 export interface TrackedAnime {
-  malId: number;
+  id: number;
   title: string;
   image: string;
   totalEpisodes: number | null;

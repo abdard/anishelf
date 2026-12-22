@@ -1,11 +1,19 @@
 import { describe, expect, it } from "vitest";
+import { formatCountdown } from "./anilistApi";
 import { ANI_COPY } from "./i18n";
 import { incrementEpisode, summarizeShelf } from "./tracker";
 
-describe("AniShelf episode tracker", () => {
+describe("AniShelf countdown & episode tracker", () => {
+  it("formats next-airing countdown cleanly in ID and EN", () => {
+    expect(formatCountdown(90000, "id")).toBe("1h 1j lagi");
+    expect(formatCountdown(90000, "en")).toBe("in 1d 1h");
+    expect(formatCountdown(3900, "id")).toBe("1j 5m lagi");
+    expect(formatCountdown(0, "id")).toBe("Tayang sekarang");
+  });
+
   it("increments episodes and auto-marks completed at final episode", () => {
     const base = {
-      malId: 1,
+      id: 1,
       title: "Frieren",
       image: "",
       totalEpisodes: 28,
@@ -21,7 +29,7 @@ describe("AniShelf episode tracker", () => {
   it("summarizes shelf counts cleanly", () => {
     const stats = summarizeShelf({
       1: {
-        malId: 1,
+        id: 1,
         title: "A",
         image: "",
         totalEpisodes: 12,
@@ -30,7 +38,7 @@ describe("AniShelf episode tracker", () => {
         updatedAt: "",
       },
       2: {
-        malId: 2,
+        id: 2,
         title: "B",
         image: "",
         totalEpisodes: 24,

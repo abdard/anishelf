@@ -2,14 +2,25 @@ export type Locale = "id" | "en";
 
 export interface AniCopy {
   tabSeason: string;
-  tabSchedule: string;
+  tabTrending: string;
+  tabAiring: string;
   tabShelf: string;
   searchPlaceholder: string;
+  allGenres: string;
+  allFormats: string;
+  sortPopular: string;
+  sortScore: string;
+  sortTrending: string;
+  reset: string;
   loading: string;
   errorFetch: string;
   retry: string;
   emptyResult: string;
   emptyShelf: string;
+  allShelfStatuses: string;
+  exportJson: string;
+  importJson: string;
+  importSuccess: string;
   back: string;
   copyLink: string;
   copied: string;
@@ -21,24 +32,37 @@ export interface AniCopy {
   episodes: string;
   score: string;
   studio: string;
-  broadcast: string;
+  formatLabel: string;
+  nextEpisode: string;
   synopsis: string;
   translating: string;
   watchTrailer: string;
-  days: Record<string, string>;
+  watchOfficialTitle: string;
+  creditLabel: string;
 }
 
 export const ANI_COPY: Record<Locale, AniCopy> = {
   id: {
     tabSeason: "Musim Ini",
-    tabSchedule: "Jadwal Tayang",
+    tabTrending: "Trending",
+    tabAiring: "Segera Tayang",
     tabShelf: "Rak Saya",
-    searchPlaceholder: "Cari anime (mis. Frieren, Dandadan, One Piece)...",
-    loading: "Memuat data anime...",
-    errorFetch: "Gagal mengambil data dari Jikan API.",
+    searchPlaceholder: "Cari anime (Frieren, Dandadan, One Piece)...",
+    allGenres: "Semua Genre",
+    allFormats: "Semua Format",
+    sortPopular: "Terpopuler",
+    sortScore: "Skor Tertinggi",
+    sortTrending: "Sedang Ramai",
+    reset: "Reset",
+    loading: "Memuat katalog anime...",
+    errorFetch: "Gagal mengambil data dari AniList API.",
     retry: "Coba lagi",
-    emptyResult: "Anime tidak ditemukan.",
-    emptyShelf: "Rak tontonanmu masih kosong. Buka anime mana saja lalu klik Simpan ke Rak.",
+    emptyResult: "Anime tidak ditemukan untuk filter ini.",
+    emptyShelf: "Rak tontonanmu masih kosong. Buka anime lalu klik Simpan ke Rak.",
+    allShelfStatuses: "Semua",
+    exportJson: "Backup JSON",
+    importJson: "Impor JSON",
+    importSuccess: "Backup Rak berhasil dimuat.",
     back: "Kembali",
     copyLink: "Salin Link",
     copied: "Tersalin",
@@ -48,32 +72,37 @@ export const ANI_COPY: Record<Locale, AniCopy> = {
     statusCompleted: "Tamat",
     statusPlan: "Rencana",
     episodes: "Episode",
-    score: "Skor MAL",
+    score: "Skor",
     studio: "Studio",
-    broadcast: "Jadwal",
+    formatLabel: "Format",
+    nextEpisode: "Episode Berikutnya",
     synopsis: "Sinopsis",
     translating: "Menerjemahkan sinopsis...",
     watchTrailer: "Tonton Trailer",
-    days: {
-      monday: "Senin",
-      tuesday: "Selasa",
-      wednesday: "Rabu",
-      thursday: "Kamis",
-      friday: "Jumat",
-      saturday: "Sabtu",
-      sunday: "Minggu",
-    },
+    watchOfficialTitle: "Tonton Sumber Resmi",
+    creditLabel: "Data & Kredit",
   },
   en: {
     tabSeason: "This Season",
-    tabSchedule: "Schedule",
+    tabTrending: "Trending",
+    tabAiring: "Airing Soon",
     tabShelf: "My Shelf",
-    searchPlaceholder: "Search anime (e.g. Frieren, Dandadan, One Piece)...",
+    searchPlaceholder: "Search anime (Frieren, Dandadan, One Piece)...",
+    allGenres: "All Genres",
+    allFormats: "All Formats",
+    sortPopular: "Most Popular",
+    sortScore: "Highest Score",
+    sortTrending: "Trending",
+    reset: "Reset",
     loading: "Loading anime catalog...",
-    errorFetch: "Failed to fetch data from Jikan API.",
+    errorFetch: "Failed to fetch data from AniList API.",
     retry: "Retry",
-    emptyResult: "No anime found.",
+    emptyResult: "No anime matched your filters.",
     emptyShelf: "Your shelf is empty. Open any anime and click Save to Shelf.",
+    allShelfStatuses: "All",
+    exportJson: "Backup JSON",
+    importJson: "Import JSON",
+    importSuccess: "Shelf backup imported.",
     back: "Back",
     copyLink: "Copy Link",
     copied: "Copied",
@@ -83,20 +112,14 @@ export const ANI_COPY: Record<Locale, AniCopy> = {
     statusCompleted: "Completed",
     statusPlan: "Plan to Watch",
     episodes: "Episodes",
-    score: "MAL Score",
+    score: "Score",
     studio: "Studio",
-    broadcast: "Broadcast",
+    formatLabel: "Format",
+    nextEpisode: "Next Episode",
     synopsis: "Synopsis",
     translating: "Translating synopsis...",
     watchTrailer: "Watch Trailer",
-    days: {
-      monday: "Mon",
-      tuesday: "Tue",
-      wednesday: "Wed",
-      thursday: "Thu",
-      friday: "Fri",
-      saturday: "Sat",
-      sunday: "Sun",
-    },
+    watchOfficialTitle: "Watch Officially",
+    creditLabel: "Data & Credit",
   },
 };
