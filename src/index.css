@@ -9,3 +9,8 @@ body {
   background-color: #ffffff;
   color: #141416;
 }
+
+.anime-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 180px 300px;
+}

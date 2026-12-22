@@ -3,14 +3,16 @@ import {
   ArrowLeft,
   Bookmark,
   Check,
+  Clock,
   ExternalLink,
   Link2,
   Loader2,
   Minus,
   Plus,
   Star,
+  Tv,
 } from "lucide-react";
-import type { AnimeItem } from "../lib/jikanApi";
+import { formatCountdown, type AnimeItem } from "../lib/anilistApi";
 import type { AniCopy, Locale } from "../lib/i18n";
 import type { AnimeWatchStatus, TrackedAnime } from "../lib/tracker";
 import { translateSynopsisToId } from "../lib/translate";
@@ -25,8 +27,8 @@ interface AnimeDetailProps {
   onBack: () => void;
   onRetry: () => void;
   onSaveToShelf: (anime: AnimeItem, status: AnimeWatchStatus) => void;
-  onStepEpisode: (malId: number, delta: number) => void;
-  onRemoveFromShelf: (malId: number) => void;
+  onStepEpisode: (id: number, delta: number) => void;
+  onRemoveFromShelf: (id: number) => void;
 }
 
 export function AnimeDetail({
@@ -142,7 +144,7 @@ export function AnimeDetail({
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-        <div className="md:col-span-4 space-y-3">
+        <div className="md:col-span-4 space-y-4">
           <div className="aspect-[3/4] rounded-2xl overflow-hidden bg-[#F5F5F7] border border-[#ECECEF]">
             {anime.image && (
               <img
@@ -164,6 +166,33 @@ export function AnimeDetail({
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           )}
+
+          {anime.streamingLinks.length > 0 && (
+            <div className="rounded-2xl border border-[#ECECEF] p-4 space-y-2.5">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#141416]">
+                <Tv className="w-4 h-4 text-[#1D4ED8]" />
+                <span>{copy.watchOfficialTitle}</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {anime.streamingLinks.map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2.5 py-1.5 rounded-lg bg-[#F5F5F7] hover:bg-[#141416] hover:text-white text-xs font-medium text-[#141416] inline-flex items-center gap-1 transition-colors"
+                  >
+                    <span>{link.site}</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                ))}
+              </div>
+              <p className="text-[11px] text-[#8E8E95]">
+                {copy.creditLabel}: AniList
+                {anime.studios[0] ? ` · ${anime.studios[0]}` : ""}
+              </p>
+            </div>
+          )}
         </div>
 
         <div className="md:col-span-8 space-y-6">
@@ -171,10 +200,8 @@ export function AnimeDetail({
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#141416]">
               {anime.title}
             </h1>
-            {anime.titleJapanese && (
-              <p className="text-sm text-[#8E8E95] mt-1">
-                {anime.titleJapanese}
-              </p>
+            {anime.titleNative && (
+              <p className="text-sm text-[#8E8E95] mt-1">{anime.titleNative}</p>
             )}
             <div className="flex flex-wrap gap-1.5 mt-3">
               {anime.genres.map((g) => (
@@ -193,7 +220,7 @@ export function AnimeDetail({
               <dt className="text-xs text-[#8E8E95]">{copy.score}</dt>
               <dd className="font-bold text-[#141416] mt-0.5 inline-flex items-center gap-1 tabular-nums">
                 <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
-                {anime.score ? anime.score.toFixed(2) : "-"}
+                {anime.score ? anime.score.toFixed(1) : "-"}
               </dd>
             </div>
             <div>
@@ -209,12 +236,23 @@ export function AnimeDetail({
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-[#8E8E95]">{copy.broadcast}</dt>
-              <dd className="font-medium text-[#141416] mt-0.5 truncate">
-                {anime.broadcast || "-"}
+              <dt className="text-xs text-[#8E8E95]">{copy.formatLabel}</dt>
+              <dd className="font-medium text-[#141416] mt-0.5">
+                {anime.format}
+                {anime.year ? ` (${anime.year})` : ""}
               </dd>
             </div>
           </dl>
+
+          {anime.nextAiring && (
+            <div className="rounded-xl bg-blue-50 border border-blue-200 px-4 py-2.5 text-xs font-semibold text-blue-900 inline-flex items-center gap-2">
+              <Clock className="w-4 h-4 text-[#1D4ED8]" />
+              <span>
+                {copy.nextEpisode}: Ep {anime.nextAiring.episode} ·{" "}
+                {formatCountdown(anime.nextAiring.timeUntilAiring, locale)}
+              </span>
+            </div>
+          )}
 
           {/* Tracker Box */}
           <div className="rounded-2xl border border-[#ECECEF] bg-[#FAFAFB] p-4 sm:p-5 space-y-4">
@@ -245,7 +283,7 @@ export function AnimeDetail({
               {tracked && (
                 <button
                   type="button"
-                  onClick={() => onRemoveFromShelf(anime.malId)}
+                  onClick={() => onRemoveFromShelf(anime.id)}
                   className="text-xs font-medium text-rose-600 hover:text-rose-800 cursor-pointer"
                 >
                   {copy.removeFromShelf}
@@ -259,7 +297,7 @@ export function AnimeDetail({
                 <div className="inline-flex items-center rounded-xl border border-[#E4E4E8] bg-white overflow-hidden">
                   <button
                     type="button"
-                    onClick={() => onStepEpisode(anime.malId, -1)}
+                    onClick={() => onStepEpisode(anime.id, -1)}
                     disabled={tracked.watchedEpisodes <= 0}
                     className="w-8 h-8 flex items-center justify-center text-[#52525B] hover:bg-[#F5F5F7] disabled:opacity-35 cursor-pointer"
                   >
@@ -270,7 +308,7 @@ export function AnimeDetail({
                   </span>
                   <button
                     type="button"
-                    onClick={() => onStepEpisode(anime.malId, 1)}
+                    onClick={() => onStepEpisode(anime.id, 1)}
                     disabled={
                       tracked.totalEpisodes !== null &&
                       tracked.watchedEpisodes >= tracked.totalEpisodes
@@ -306,7 +344,7 @@ export function AnimeDetail({
                   </span>
                 )}
               </div>
-              <p className="text-[15px] text-[#27272A] leading-[1.75]">
+              <p className="text-[15px] text-[#27272A] leading-[1.75] whitespace-pre-wrap">
                 {displaySynopsis}
               </p>
             </div>

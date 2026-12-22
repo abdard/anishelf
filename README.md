@@ -1,18 +1,18 @@
 # AniShelf
 
-Jadwal anime musiman dan pelacak progress episode pribadi berbasis [Jikan API v4](https://jikan.moe/) (MyAnimeList) tanpa perlu login.
+Jadwal anime musiman, hitung mundur episode berikutnya, dan pelacak progress tontonan pribadi berbasis **AniList GraphQL API** (cepat & stabil tanpa perlu login).
 
 ## Fitur Utama
 
-- **Musim Ini & Jadwal Harian**: Lihat daftar anime yang sedang tayang musim ini, filter jadwal rilis harian (Senin–Minggu), dan pencarian katalog langsung.
-- **Profil Lengkap (`?id=...`)**: Poster HD, skor MAL, studio, genre, jadwal tayang, tautan trailer YouTube, serta terjemahan sinopsis otomatis ke Bahasa Indonesia (`ID / EN`) dengan cache lokal.
-- **Rak Tontonan & Tracker `+1 Episode` (`localStorage`)**: Simpan anime (*Sedang Nonton / Tamat / Rencana*) dan perbarui progress episode langsung dari rak atau halaman detail.
-- **Tahan Rate Limit**: Dilengkapi *debounce*, *in-memory cache*, dan *auto-retry* untuk status `429` dari Jikan API.
+- **Musim Ini, Trending & Segera Tayang**: Filter cepat berdasarkan **Genre**, **Format** (*TV, Movie, OVA, ONA*), dan pengurutan (*Terpopuler / Skor Tertinggi / Sedang Ramai*).
+- **Live Countdown Episode Berikutnya**: Kartu anime *ongoing* menampilkan hitung mundur tayang real-time (`Ep 13 · 2h 4j lagi`).
+- **Profil Lengkap (`?id=...`)**: Poster HD, skor, studio, genre, tautan **Tonton Sumber Resmi** (*Crunchyroll, Netflix, YouTube/Muse, Bilibili*, dll. dengan kredit), trailer YouTube, dan terjemahan sinopsis otomatis ke Bahasa Indonesia (`ID / EN`) dengan cache lokal.
+- **Rak Saya + Tracker `+1 Episode` + Backup JSON (`localStorage`)**: Filter status (*Sedang Nonton / Tamat / Rencana*), catat progress episode, dan ekspor/impor backup JSON.
 
 ## Stack
 
 - React 19 + TypeScript + Vite 6 + Tailwind CSS v4
-- Jikan API v4
+- AniList GraphQL API (`https://graphql.anilist.co`)
 - Vitest
 
 ## Menjalankan Secara Lokal
